@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You ❤️</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#ffe6f0;
+        font-family:Arial,sans-serif;
+        overflow:hidden;
+    }
+
+    .box{
+        text-align:center;
+    }
+
+    h1{
+        color:#ff4d88;
+        font-size:40px;
+    }
+
+    button{
+        padding:12px 25px;
+        font-size:18px;
+        margin:10px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+    }
+
+    #yes{
+        background:#4CAF50;
+        color:white;
+    }
+
+    #no{
+        background:#f44336;
+        color:white;
+        position:absolute;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>I Love You ❤️</h1>
+    <p>Will you be mine?</p>
+
+    <button id="yes" onclick="yesClicked()">Yes ❤️</button>
+    <button id="no">No 💔</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton(){
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function yesClicked(){
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;background:#ffe6f0;font-family:Arial;">
+        <h1 style="color:#ff4d88;">YAY!! ❤️🥰</h1>
+        <h2>I love you so much! 💖</h2>
+    </div>`;
+}
+</script>
+
+</body>
+</html>
